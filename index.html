@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danita's Art Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff8fab;
+            --accent-color: #fb6f92;
+            --bg-color: #fff5f8;
+            --glass: rgba(255, 255, 255, 0.9);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; }
+
+        body {
+            background: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(338, 100%, 91%, 1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(225, 100%, 91%, 1) 0, transparent 50%);
+            min-height: 100vh;
+            color: #4a4a4a;
+        }
+
+        .app-container {
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 20px 20px 120px 20px;
+        }
+
+        header { text-align: center; padding: 30px 0; }
+        header h1 { font-size: 1.8rem; color: var(--accent-color); text-shadow: 2px 2px 0px white; }
+        header p { font-size: 0.85rem; color: #888; margin-top: 5px; }
+
+        /* Animation */
+        .tab-content { display: none; animation: fadeInScale 0.5s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(255, 143, 171, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        h2 { color: var(--accent-color); font-size: 1.2rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        h3 { font-size: 1rem; margin: 15px 0 10px 0; color: #333; border-left: 4px solid var(--primary-color); padding-left: 10px; }
+        p { font-size: 0.9rem; line-height: 1.6; color: #555; margin-bottom: 10px; }
+
+        .art-img {
+            width: 100%;
+            height: 280px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* List Styling */
+        .feature-list { list-style: none; }
+        .feature-list li {
+            background: rgba(255, 255, 255, 0.5);
+            margin-bottom: 8px;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Profile Section */
+        .profile-header { text-align: center; margin-bottom: 20px; }
+        .profile-img-container {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            border: 5px solid white;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .profile-img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Navigation */
+        .nav-bar {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            display: flex;
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            z-index: 1000;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .nav-item {
+            cursor: pointer;
+            color: #999;
+            flex: 1;
+            text-align: center;
+            padding: 10px 5px;
+            font-size: 0.7rem;
+            transition: var(--transition);
+            border-radius: 15px;
+        }
+
+        .nav-item i { display: block; font-size: 1.4rem; margin-bottom: 3px; font-style: normal; }
+        .nav-item.active { background: var(--primary-color); color: white; }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>My Cartoon Journey</h1>
+            <p>Digital Art & Character Design</p>
+        </header>
+
+        <div id="home" class="tab-content active">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1618331835717-801e976710b2?w=500" class="art-img">
+                <h2>คอนเซปต์งานศิลปะ</h2>
+                <p>การวาดรูปการ์ตูนของฉันเน้นไปที่การใช้สีสันที่สดใส (Vibrant Colors) และการถ่ายทอดอารมณ์ผ่านทางสายตาของตัวละคร เพื่อสร้างความเชื่อมโยงกับผู้ที่มาเยี่ยมชม</p>
+                <h3>สไตล์ที่ถนัด</h3>
+                <ul class="feature-list">
+                    <li>✨ <b>Semi-Realistic:</b> ผสมผสานความจริงกับการ์ตูน</li>
+                    <li>🎨 <b>Soft Cel Shading:</b> การลงเงาแบบเนียนนุ่ม</li>
+                    <li>🌸 <b>Pastel Palette:</b> เน้นกลุ่มสีโทนพาสเทล</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="process" class="tab-content">
+            <div class="card">
+                <h2>กระบวนการสร้างสรรค์</h2>
+                <h3>1. การหาแรงบันดาลใจ (Reference)</h3>
+                <p>เริ่มต้นจากการรวบรวม Moodboard หาโทนสีและท่าทางที่ต้องการจาก Pinterest เพื่อวางโครงเรื่องก่อนเริ่มวาดจริง</p>
+                
+                <h3>2. การร่างภาพ (Sketching)</h3>
+                <p>ใช้เส้นสีฟ้าในการร่างเพื่อแยกความต่างกับเส้นตัดจริง เน้นการวาง Composition ให้สมดุลตามกฎสามส่วน</p>
+                
+                <h3>3. การตัดเส้นและลงสี (Line & Color)</h3>
+                <p>ใช้ Brush ที่มีความหนาแน่นต่างกันตามระยะใกล้ไกล และเลือกใช้ Complementary Colors (สีตรงข้าม) เพื่อให้ตัวละครดูเด่นออกมาจากฉากหลัง</p>
+            </div>
+        </div>
+
+        <div id="tools" class="tab-content">
+            <div class="card">
+                <h2>คลังอุปกรณ์</h2>
+                <h3>Hardware</h3>
+                <p>ใช้ <b>iPad Air 5</b> คู่กับ <b>Apple Pencil 2</b> ซึ่งรองรับแรงกด (Pressure Sensitivity) ช่วยให้เส้นหนักเบาดูเป็นธรรมชาติเหมือนวาดบนกระดาษ</p>
+                
+                <h3>Software & Brushes</h3>
+                <ul class="feature-list">
+                    <li>🖌️ <b>Procreate:</b> โปรแกรมหลักที่ใช้ในการวาด</li>
+                    <li>✏️ <b>6B Pencil:</b> สำหรับการร่างภาพที่เน้น Texture</li>
+                    <li>🖋️ <b>Syrup Brush:</b> สำหรับการตัดเส้นที่คมชัด</li>
+                    <li>☁️ <b>Soft Airbrush:</b> สำหรับการทำแสงฟุ้ง (Bloom Effect)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="profile" class="tab-content">
+            <div class="card profile-section">
+                <div class="profile-header">
+                    <div class="profile-img-container">
+                        <img src="mien.png" alt="ดนิตา" class="profile-img">
+                    </div>
+                    <h2>เกี่ยวกับ</h2>
+                </div>
+                
+                <div class="card" style="background: rgba(255,255,255,0.4); box-shadow: none; border-radius: 15px;">
+                    <p><b>ชื่อ-นามสกุล:</b> ดนิตา นามะกุณณา</p>
+                    <p><b>ระดับชั้น:</b> มัธยมศึกษาปีที่ 6/11</p>
+                    <p><b>เลขที่:</b> 18</p>
+                </div>
+                
+                <h3>รายละเอียดอื่น</h3>
+                <p>"บูดไหม"</p>
+            </div>
+        </div>
+    </div>
+
+    <nav class="nav-bar">
+        <div class="nav-item active" onclick="switchTab('home', this)"><i>🖼️</i><span>Gallery</span></div>
+        <div class="nav-item" onclick="switchTab('process', this)"><i>✍️</i><span>Process</span></div>
+        <div class="nav-item" onclick="switchTab('tools', this)"><i>🎨</i><span>Tools</span></div>
+        <div class="nav-item" onclick="switchTab('profile', this)"><i>👤</i><span>About</span></div>
+    </nav>
+
+    <script>
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(ni => ni.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
